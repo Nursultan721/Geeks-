@@ -1,0 +1,5 @@
+export {HeroSection} from './home/HeroSection'
+export {StatsSection} from './home/StatsSection'
+export {GamesSection} from './home/GamesSection'
+export {FeaturesSection} from './home/FeaturesSection'
+export {CommunitySection} from './home/CommunitySection'
