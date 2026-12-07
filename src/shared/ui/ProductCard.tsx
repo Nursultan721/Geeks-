@@ -1,5 +1,12 @@
 
-export const ProductCard = ({ title, description, img, price }) => {
+type ProductCardProps = {
+  title: string;
+  description: string;
+  img: string;
+  price: number;
+};
+
+export const ProductCard = ({ title, description, img, price }: ProductCardProps) => {
   return (
     <div className="group flex flex-col w-full min-w-0 p-4 sm:p-5 rounded-2xl bg-white border border-gray-200 shadow-sm hover:shadow-xl hover:shadow-blue-100 hover:border-blue-300 transition-all duration-300 md:w-[48%] lg:w-[32%] hover:-translate-y-2">
 

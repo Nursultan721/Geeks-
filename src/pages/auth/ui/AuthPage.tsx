@@ -1,16 +1,21 @@
 
 import art from './Art.svg';
 import eye from './visibility_24dp_000000_FILL0_wght400_GRAD0_opsz24.svg';
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
+
+type AuthErrors = {
+  email?: string;
+  password?: string;
+};
 
 export default function AuthPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState({});
+  const [error, setError] = useState<AuthErrors>({});
 
   const validate = () => {
-    const newError = {};
+    const newError: AuthErrors = {};
 
     if (!email.trim()) {
       newError.email = 'Введите email';
@@ -28,7 +33,7 @@ export default function AuthPage() {
     return Object.keys(newError).length === 0;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!validate()) return;
     console.log({ email, password });
